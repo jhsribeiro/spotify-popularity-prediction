@@ -1,10 +1,17 @@
 # Relatório Técnico: Motor de Predição de Popularidade Musical com Machine Learning
 
 **Projeto:** Motor de Predição de Popularidade Musical no Spotify  
-**Contexto:** Nano Challenge de Análise de Dados — *Challenge Based Learning* (CBL)  
-**Programa:** TIC em Trilhas | **Execução:** Instituto Eldorado  
+**Contexto:** Nano Challenge de Análise de Dados  
+**Programa:** Residência em IA | **Execução:** Instituto Eldorado  
 **Parceria:** Universidade de Brasília (UnB) & Lab Livre | **Coordenação:** Softex | **Apoio:** MCTI  
 **Área de Concentração:** Ciência de Dados, Engenharia de Features e Sistemas de Machine Learning  
+
+**Desenvolvedores:**  
+* Jhiovana Ribeiro  
+* Cauan Soares  
+* Larissa Giffoni  
+* Marcos Bittar  
+* Pedro Henrique de Sousa  
 
 ---
 

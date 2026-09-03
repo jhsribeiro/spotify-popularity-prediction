@@ -49,14 +49,29 @@ challenge-spotify/
 ## 🚀 Como Executar o Projeto
 
 ### 1. Pré-requisitos
-Certifique-se de possuir Python 3.9+ e o [Git LFS](https://git-lfs.github.com/) instalados em sua máquina.
+* **Python 3.9+**
+* **Git Large File Storage (Git LFS)**: Para clonar o repositório e obter o arquivo do modelo treinado (`models/modelo_rf.pkl`), é **obrigatório ter o Git LFS instalado** no seu sistema antes da clonagem.
+  * [Download oficial do Git LFS](https://git-lfs.com/)
+  * Comandos de instalação rápida:
+    * **Windows:** Baixe o instalador no site oficial ou use `winget install GitHub.GitLFS`
+    * **Linux (Ubuntu/Debian):** `sudo apt install git-lfs`
+    * **macOS:** `brew install git-lfs`
+  * Após a instalação, inicialize o LFS no seu terminal (necessário apenas uma vez):
+    ```bash
+    git lfs install
+    ```
 
-### 2. Clonagem e Download dos Modelos (Git LFS)
-Ao clonar o repositório, utilize o Git LFS para baixar o arquivo do modelo serializado:
+### 2. Clonagem do Repositório e Download dos Arquivos (Git LFS)
+> ⚠️ **Importante:** Se você clonar o projeto sem o Git LFS instalado, o arquivo `modelo_rf.pkl` será baixado apenas como um ponteiro de texto de ~130 bytes e não como o binário real do modelo (~115 MB), causando erro ao tentar carregá-lo no Python.
+
+Com o Git LFS pronto, clone o repositório e baixe o modelo:
 
 ```bash
+# 1. Clone o repositório
 git clone https://github.com/jhsribeiro/challenge-spotify.git
 cd challenge-spotify
+
+# 2. Garanta o download do arquivo do modelo via LFS
 git lfs pull
 ```
 
@@ -84,7 +99,7 @@ Os notebooks estão configurados de forma resiliente para localizar automaticame
 
 ---
 
-## 📊 Modelos Comparados
+## Modelos Comparados
 
 | Modelo | MAE (Erro Médio) | RMSE | $R^2$ (Poder de Explicação) | $R^2$ (%) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -95,3 +110,14 @@ Os notebooks estão configurados de forma resiliente para localizar automaticame
 | **Regressão Linear (Baseline)** | 9.69 | 14.62 | 0.5737 | 57.37% |
 
 Para detalhes completos de engenharia de atributos (Target Encoding e K-Fold), justificativa dos modelos e respostas às perguntas norteadoras, consulte o [Relatório Técnico](reports/Relatorio_Tecnico.md).
+
+---
+
+## 👥 Desenvolvedores
+
+* **Jhiovana Ribeiro**
+* **Cauan Soares**
+* **Larissa Giffoni**
+* **Marcos Bittar**
+* **Pedro Henrique de Sousa**
+
