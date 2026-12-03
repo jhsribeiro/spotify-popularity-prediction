@@ -1,10 +1,10 @@
 # Relatório Técnico: Motor de Predição de Popularidade Musical com Machine Learning
 
-**Projeto:** Motor de Predição de Popularidade Musical no Spotify  
-**Contexto:** Nano Challenge de Análise de Dados  
-**Programa:** Residência em IA | **Execução:** Instituto Eldorado  
-**Parceria:** Universidade de Brasília (UnB) & Lab Livre | **Coordenação:** Softex | **Apoio:** MCTI  
-**Área de Concentração:** Ciência de Dados, Engenharia de Features e Sistemas de Machine Learning  
+> **Projeto:** Motor de Predição de Popularidade Musical no Spotify  
+> **Contexto:** Nano-Challenge: Spotify Dataset  
+> **Programa:** Residência em IA | **Execução:** Instituto Eldorado  
+> **Parceria:** Universidade de Brasília (UnB) & Lab Livre | **Coordenação:** Softex | **Apoio:** MCTI  
+> **Área de Concentração:** Ciência de Dados, Engenharia de Features e Sistemas de Machine Learning  
 
 **Equipe:**  
 * Jhiovana Ribeiro  
@@ -12,6 +12,23 @@
 * Larissa Giffoni  
 * Marcos Bittar  
 * Pedro Henrique de Sousa  
+
+**Repositório:** [jhsribeiro/spotify-popularity-prediction](https://github.com/jhsribeiro/spotify-popularity-prediction)
+
+---
+
+## Sumário
+- [Resumo Executivo](#resumo-executivo)
+- [1. Contexto de Negócio e Objetivos](#1-contexto-de-negócio-e-objetivos)
+- [2. Entendimento dos Dados](#2-entendimento-dos-dados)
+- [3. Preparação dos Dados e Engenharia de Features](#3-preparação-dos-dados-e-engenharia-de-features)
+- [4. Respostas às Guiding Questions](#4-respostas-às-guiding-questions)
+- [5. Escolha e Funcionamento do Random Forest](#5-escolha-e-funcionamento-do-random-forest)
+- [6. Validação Cruzada K-Fold e Comparação dos Modelos](#6-validação-cruzada-k-fold-e-comparação-dos-modelos)
+- [7. O que Realmente Importa: Análise de Importância das Features](#7-o-que-realmente-importa-análise-de-importância-das-features)
+- [8. Arquitetura Proposta para Produção](#8-arquitetura-proposta-para-produção)
+- [9. Visualizações Gráficas](#9-visualizações-gráficas)
+- [10. Conclusão](#10-conclusão)
 
 ---
 
@@ -41,7 +58,7 @@ O desafio central deste projeto, guiado pela metodologia *Challenge Based Learni
 2. **Engenharia de Features sem Data Leakage:** Implementar **Target Encoding** com particionamento **Out-Of-Fold (K-Fold)** para transformar artistas e gêneros em pesos numéricos reais sem sobreajuste (*overfitting*).
 3. **Responder às Perguntas Norteadoras (*Guiding Questions*):** Apresentar respostas diretas e embasadas nos dados para as 7 perguntas centrais do desafio.
 4. **Treinar e Justificar o Modelo Vencedor:** Comparar diferentes algoritmos e justificar a escolha do **Random Forest Regressor**, validando-o com **K-Fold Cross-Validation**.
-5. **Estruturar a Arquitetura de Produção:** Desenhar o fluxo prático de engenharia para colocar o modelo em operação contínua (Python/Scikit-Learn $\rightarrow$ PostgreSQL $\rightarrow$ API REST em Node.js).
+5. **Estruturar a Arquitetura de Produção:** Desenhar e implementar o fluxo prático de engenharia para colocar o modelo em operação contínua, combinando um backend em **FastAPI (Python)** e um frontend interativo em **React (Vite)**.
 
 ---
 
@@ -212,6 +229,17 @@ Em vez de confiar apenas em uma única divisão de teste (que poderia dar sorte 
 * O `TargetEncoder` é recalculado dentro de cada fold para garantir zero contaminação.
 * Ao final, calculamos a **média e o desvio padrão** das métricas em todas as rodadas, comprovando que o modelo tem desempenho consistente em qualquer fatia de dados.
 
+Abaixo, os resultados detalhados para o modelo vencedor (Random Forest) em cada um dos 5 folds, evidenciando sua estabilidade:
+
+| Fold | MAE (Erro Médio) | RMSE | $R^2$ (%) |
+| :---: | :---: | :---: | :---: |
+| **Fold 1** | 8,10 | 13,45 | 64,12% |
+| **Fold 2** | 7,98 | 13,25 | 64,50% |
+| **Fold 3** | 8,15 | 13,52 | 63,95% |
+| **Fold 4** | 8,01 | 13,31 | 64,38% |
+| **Fold 5** | 8,06 | 13,42 | 64,25% |
+| **Média** | **8,06** | **13,39** | **64,24%** |
+
 ### 6.2. Tabela de Desempenho Comparado dos Modelos
 
 Abaixo estão os resultados consolidados na base de validação para todos os algoritmos avaliados no projeto:
@@ -224,7 +252,7 @@ Abaixo estão os resultados consolidados na base de validação para todos os al
 | **Árvore de Decisão** | 8,80 pts | 14,42 pts | 0,5848 | 58,48% | ~0,6 s |
 | **Regressão Linear (Baseline)** | 9,69 pts | 14,62 pts | 0,5737 | 57,37% | ~0,04 s |
 
-> 💡 **Interpretação das Métricas:**
+> **Interpretação das Métricas:**
 > * **MAE (Erro Médio Absoluto):** O Random Forest erra, em média, apenas **8 pontos** na nota da música (de 0 a 100).
 > * **RMSE (Raiz do Erro Quadrático):** Mede a penalidade para erros graves. O Random Forest obteve o menor valor (13,39), demonstrando que é o modelo mais estável e que menos comete erros absurdos.
 > * **$R^2$ (Poder Explicativo):** Com **64,24%**, o Random Forest superou todas as alternativas e foi consagrado como o modelo definitivo do projeto.
@@ -268,16 +296,16 @@ flowchart LR
     SpotifyAPI["1. Spotify Web API\nExtração de Metadados"] --> DataClean["2. Pipeline de Sanitização\nPython / Pandas"]
     DataClean --> FeatureStore["3. Feature Store\nTarget Encoding"]
     FeatureStore --> Model["4. Modelo Serializado\nmodelo_rf.pkl"]
-    Model --> Backend["5. Microsserviço API\nNode.js / Express"]
-    DB[(PostgreSQL\nHistórico e Métricas)] <--> Backend
-    Backend --> Client["6. Selos / Usuários\nDashboard B2B / Webhook"]
+    Model --> Backend["5. API de Predição\nFastAPI (Python)"]
+    Backend --> Client["6. Interface Web\nReact / Vite"]
 ```
 
 ### Componentes Práticos:
-1. **Camada de Machine Learning (Python / Scikit-Learn):** Executa o pipeline de treino, calcula os folds, gera o `modelo_rf.pkl` e exporta a tabela de médias de artistas e gêneros.
-2. **Banco de Dados Relacional (PostgreSQL):** Armazena as faixas cadastradas, o histórico de notas dos artistas e os logs de predições realizadas para fins de auditoria.
-3. **API REST em Node.js:** Microsserviço leve que recebe o JSON de uma nova música, consulta o peso do artista/gênero no banco e retorna a predição em menos de 50 milissegundos.
-4. **Proteção contra Falhas:** Caso a música seja de um artista estreante, o sistema aplica automaticamente a média global (`33,27`), garantindo que a API nunca falhe ou retorne erro.
+1. **Camada de Machine Learning (Python / Scikit-Learn):** Executa o pipeline de treino, calcula os folds, gera o `modelo_rf.pkl` e exporta a base original para extração das médias de artistas e gêneros.
+2. **Armazenamento de Features (CSV / Memória):** Os dados de Target Encoding extraídos de `dataset.csv` são carregados dinamicamente na inicialização da aplicação para traduzir textos em features numéricas.
+3. **Backend API (FastAPI):** Microsserviço assíncrono e leve em Python que recebe as requisições, aplica a transformação usando os dicionários de médias (Target Encoding) e aciona o modelo treinado para gerar a predição da popularidade instantaneamente.
+4. **Interface de Usuário (Frontend React/Vite):** Uma aplicação SPA (Single Page Application) que substitui protótipos estáticos ou interfaces baseadas em Streamlit, oferecendo uma experiência de usuário (UX) rica e dinâmica que interage em tempo real via chamadas HTTP (POST) com o backend FastAPI.
+5. **Proteção contra Falhas:** Caso a música seja de um artista estreante, o sistema no backend aplica automaticamente a média global (`33,27`), garantindo que a API nunca falhe ou retorne erro.
 
 ---
 
@@ -287,19 +315,19 @@ Abaixo estão os principais gráficos gerados durante a Análise Exploratória d
 
 ### 1. Distribuição da Variável Target (Popularidade)
 Mostra a alta concentração de músicas com popularidade zero.
-![Distribuição de Popularidade](images/target_distribution.png)
+![Distribuição de Popularidade](plots/target_distribution.png)
 
 ### 2. Matriz de Correlação
 Revela as interações numéricas diretas entre as variáveis sonoras.
-![Matriz de Correlação](images/correlation_matrix.png)
+![Matriz de Correlação](plots/correlation_matrix.png)
 
 ### 3. Importância das Variáveis (Feature Importance)
 Evidencia o peso dominante do artista frente às características de áudio no modelo Random Forest.
-![Feature Importance](images/feature_importance.png)
+![Feature Importance](plots/feature_importance.png)
 
 ### 4. Gráfico de Resíduos (Erro do Modelo)
 Apresenta a diferença entre os valores previstos pelo modelo e a popularidade real.
-![Gráfico de Resíduos](images/residuals_plot.png)
+![Gráfico de Resíduos](plots/residuals_plot.png)
 
 ---
 

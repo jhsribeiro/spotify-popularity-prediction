@@ -4,11 +4,11 @@
 
 ---
 
-## 📌 Visão Geral do Projeto
+## Visão Geral do Projeto
 
 Este projeto investiga os fatores determinantes para o sucesso e alcance de faixas musicais no ecossistema do Spotify. Utilizando técnicas avançadas de Engenharia de Features (*Target Encoding* com validação cruzada *Out-of-Fold* para mitigar *Data Leakage*) e modelos de Machine Learning (Random Forest, XGBoost, LightGBM e Regressão Linear), o motor estima o índice de popularidade de faixas musicais (0 a 100).
 
-### 🎯 Principais Descobertas
+### Principais Descobertas
 - **O peso do artista e gênero:** A análise de importância das variáveis (*Feature Importance*) revelou que o prestígio e tração histórica do artista e gênero concentram a maior fatia do poder preditivo (~65% combinados), enquanto as variáveis acústicas (dançabilidade, energia, volume, etc.) desempenham papel secundário e modulador.
 - **Melhor Modelo:** O **Random Forest Regressor** apresentou a melhor performance global:
   - **$R^2$ (Poder de Explicação):** ~64,24%
@@ -17,36 +17,52 @@ Este projeto investiga os fatores determinantes para o sucesso e alcance de faix
 
 ---
 
-## 📁 Estrutura do Diretório
+## Estrutura do Diretório
 
 A organização do repositório segue as melhores práticas de projetos de Data Science e Machine Learning:
 
 ```text
-challenge-spotify/
+spotify-popularity-prediction/
 │
 ├── data/                               # Dados tabulares do projeto
 │   └── dataset.csv                     # Base de dados original (114k faixas do Spotify)
 │
-├── notebooks/                          # Jupyter Notebooks de experimentação e modelagem
-│   ├── spotify_popularity_prediction.ipynb   # Pipeline completo de EDA, validação e treino detalhado
-│   └── spotify_model_benchmark.ipynb         # Benchmark comparativo direto de todos os algoritmos
+├── frontend/                           # Aplicação web React/Vite
+│   ├── public/                         # Assets estáticos
+│   ├── src/                            # Código fonte da interface
+│   └── package.json                    # Dependências NPM
 │
 ├── models/                             # Modelos serializados e checkpoints
 │   ├── .gitkeep                        # Controle de versão do diretório
 │   └── modelo_rf.pkl                   # Modelo Random Forest (gerenciado via Git LFS)
 │
-├── reports/                            # Documentação analítica e relatórios
-│   └── Relatorio_Tecnico.md            # Relatório técnico do projeto
+├── notebooks/                          # Jupyter Notebooks de experimentação e modelagem
+│   ├── spotify_popularity_prediction.ipynb   # Pipeline completo de EDA, validação e treino detalhado
+│   └── spotify_model_benchmark.ipynb         # Benchmark comparativo direto de todos os algoritmos
 │
-├── .gitignore                          # Regras de exclusão do Git (ignora caches, checkpoints, etc.)
-└── README.md                           # Documentação principal do projeto
+├── reports/                            # Documentação analítica e relatórios
+│   ├── Relatorio_Tecnico.md            # Relatório técnico do projeto em Markdown
+│   ├── Relatorio_Tecnico.pdf           # Relatório técnico exportado em PDF
+│   └── plots/                          # Gráficos e visualizações exportadas
+│       ├── correlation_matrix.png
+│       ├── feature_importance.png
+│       ├── residuals_plot.png
+│       └── target_distribution.png
+│
+├── .gitattributes                      # Configuração do Git LFS
+├── .gitignore                          # Regras de exclusão do Git
+├── api.py                              # Backend API (FastAPI)
+├── app.py                              # Dashboard analítico (Streamlit)
+├── LICENSE                             # Licença do projeto
+├── README.md                           # Documentação principal do projeto
+└── requirements.txt                    # Dependências do projeto (Python)
 ```
 
 > **Nota sobre o modelo treinado:** O artefato serializado do modelo (`modelo_rf.pkl`) é versionado no repositório utilizando **Git Large File Storage (Git LFS)** após compressão do arquivo, permitindo o versionamento e download de arquivos pesados diretamente pelo GitHub.
 
 ---
 
-## 🚀 Como Executar o Projeto
+## Como Executar o Projeto
 
 ### 1. Pré-requisitos
 * **Python 3.9+**
@@ -62,14 +78,14 @@ challenge-spotify/
     ```
 
 ### 2. Clonagem do Repositório e Download dos Arquivos (Git LFS)
-> ⚠️ **Importante:** Se você clonar o projeto sem o Git LFS instalado, o arquivo `modelo_rf.pkl` será baixado apenas como um ponteiro de texto de ~130 bytes e não como o binário real do modelo (~115 MB), causando erro ao tentar carregá-lo no Python.
+> **Importante:** Se você clonar o projeto sem o Git LFS instalado, o arquivo `modelo_rf.pkl` será baixado apenas como um ponteiro de texto de ~130 bytes e não como o binário real do modelo (~115 MB), causando erro ao tentar carregá-lo no Python.
 
 Com o Git LFS pronto, clone o repositório e baixe o modelo:
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/jhsribeiro/challenge-spotify.git
-cd challenge-spotify
+git clone https://github.com/jhsribeiro/spotify-popularity-prediction.git
+cd spotify-popularity-prediction
 
 # 2. Garanta o download do arquivo do modelo via LFS
 git lfs pull
@@ -113,7 +129,7 @@ Para detalhes completos de engenharia de atributos (Target Encoding e K-Fold), j
 
 ---
 
-## 👥 Desenvolvedores
+## Desenvolvedores
 
 * **Jhiovana Ribeiro**
 * **Cauan Soares**
