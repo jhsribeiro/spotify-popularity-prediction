@@ -37,12 +37,15 @@ spotify-popularity-prediction/
 │   └── modelo_rf.pkl                   # Modelo Random Forest (gerenciado via Git LFS)
 │
 ├── notebooks/                          # Jupyter Notebooks de experimentação e modelagem
-│   ├── spotify_popularity_prediction.ipynb   # Pipeline completo de EDA, validação e treino detalhado
-│   └── spotify_model_benchmark.ipynb         # Benchmark comparativo direto de todos os algoritmos
+│   ├── spotify_popularity_prediction.html  # Exportação HTML do notebook principal
+│   ├── spotify_popularity_prediction.ipynb # Pipeline completo de EDA, validação e treino detalhado
+│   └── spotify_model_benchmark.ipynb       # Benchmark comparativo direto de todos os algoritmos
 │
 ├── reports/                            # Documentação analítica e relatórios
 │   ├── Relatorio_Tecnico.md            # Relatório técnico do projeto em Markdown
 │   ├── Relatorio_Tecnico.pdf           # Relatório técnico exportado em PDF
+│   ├── pitch_spotify_popularity_prediction.pdf # Apresentação (pitch) do projeto em PDF
+│   ├── spotify_popularity_prediction.pdf   # Notebook principal exportado em PDF
 │   └── plots/                          # Gráficos e visualizações exportadas
 │       ├── correlation_matrix.png
 │       ├── feature_importance.png
